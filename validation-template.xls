@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Dates sorted by sku, 0 duplicates, gaps detected without using future values","160 rows sorted by sku and date; 0 nulls, 0 duplicates, 0 gaps found",Pass,"task1.ipynb cells [6], [8], [10],[12]; output saved to clean-series.csv"
+T02,Missing or empty input,Code handles empty DataFrame without crashing and reports 0 gaps,"Empty DataFrame processed safely; Rows: 0, Gaps found: 0",Pass,"task1.ipynb cells [16], [17]"
+T03,Constraint violation,Synthetic SKU with missing date (2026-01-01 to 2026-01-03) flags is_gap = True and days_since_prev = 2.0,Gaps found: 1 on 2026-01-03 with days_since_prev = 2.0 and is_gap = True,Pass,task1.ipynb cell [17]
